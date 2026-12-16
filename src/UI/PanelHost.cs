@@ -126,7 +126,7 @@ internal sealed partial class PanelHost : MonoBehaviour {
                 Toggle();
         }, Color.clear, borderColor: Color.clear);
         AddDragTarget((RectTransform)open.transform, badge);
-        skin.Text(open.transform, "芊芊羽兮核心", 8, 0, 108, 42, 16, PanelSkin.Gold, true, fullLine: true);
+        skin.Text(open.transform, "面板核心", 8, 0, 108, 42, 16, PanelSkin.Gold, true, fullLine: true);
         summary = skin.Text(open.transform, "", 120, 0, 206, 42, 13, PanelSkin.Violet, true,
             TextAlignmentOptions.MidlineRight, fullLine: true);
 
