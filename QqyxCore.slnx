@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/QqyxCore.csproj" />
+  <Project Path="example/QqyxCore.Example.csproj" />
+  <Project Path="tests/QqyxCore.Checks.csproj" />
+</Solution>

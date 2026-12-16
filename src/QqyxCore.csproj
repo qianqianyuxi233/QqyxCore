@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <ExposeInternals>true</ExposeInternals>
+    </PropertyGroup>
+    <Import Project="../GameReferences.props" />
+    <PropertyGroup>
+        <TargetFramework>net481</TargetFramework>
+        <AssemblyName>QqyxCore</AssemblyName>
+        <Version>1.0.0.0</Version>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DebugType>none</DebugType>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <NuGetAudit>false</NuGetAudit>
+    </PropertyGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="QqyxCore.Checks" />
+        <None Update="Info.json" CopyToOutputDirectory="PreserveNewest" />
+        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" IncludeAssets="build; contentfiles" Version="0.4.2" PrivateAssets="all" />
+    </ItemGroup>
+    <Target Name="ValidateGame" BeforeTargets="ResolveAssemblyReferences">
+        <Error Condition="!Exists('$(WrathManagedDir)\Assembly-CSharp.dll')" Text="请在 GamePath.props 指定 WrathInstallDir，或传入 -p:WrathInstallDir=游戏目录。" />
+    </Target>
+    <Target Name="PackageMod" DependsOnTargets="Build">
+        <Error Condition="'$(Configuration)' != 'Release'" Text="请使用 Release 配置" />
+        <PropertyGroup>
+            <Stage>$(IntermediateOutputPath)package-$([System.Guid]::NewGuid())/</Stage>
+        </PropertyGroup>
+        <Copy SourceFiles="$(TargetPath);Info.json;../LICENSE" DestinationFolder="$(Stage)$(AssemblyName)" />
+        <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(TargetDir)$(AssemblyName)-$(Version).zip" Overwrite="true" />
+        <RemoveDir Directories="$(Stage)" />
+    </Target>
+</Project>

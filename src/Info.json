@@ -1,0 +1,10 @@
+{
+  "Id": "QqyxCore",
+  "DisplayName": "芊芊羽兮核心（qqyx—core）",
+  "Author": "qqyx",
+  "Version": "1.0.0.0",
+  "ManagerVersion": "0.32.4",
+  "HomePage": "https://github.com/qianqianyuxi233/QqyxCore",
+  "AssemblyName": "QqyxCore.dll",
+  "EntryMethod": "QqyxCore.Main.Load"
+}

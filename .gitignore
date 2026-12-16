@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+GamePath.props
+*.user
+*.zip
+artifacts/
+.vs/
+*.dll
+*.pdb
+*.exe

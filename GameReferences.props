@@ -1,0 +1,19 @@
+<Project>
+    <!-- 先于 Reference 通配符求值；直接构建项目与构建解决方案使用同一份本地配置。 -->
+    <Import Project="$(MSBuildThisFileDirectory)GamePath.props" Condition="'$(WrathInstallDir)' == '' and Exists('$(MSBuildThisFileDirectory)GamePath.props')" />
+
+    <PropertyGroup Condition="'$(WrathInstallDir)' != ''">
+        <WrathManagedDir>$(WrathInstallDir)\Wrath_Data\Managed</WrathManagedDir>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(WrathInstallDir)' != ''">
+        <Reference Include="$(WrathManagedDir)\Unity*.dll" Private="false" />
+        <Reference Include="$(WrathManagedDir)\Core*.dll" Private="false" />
+        <Reference Include="$(WrathManagedDir)\Owlcat*.dll" Publicize="$(ExposeInternals)" Private="false" />
+        <Reference Include="$(WrathManagedDir)\Assembly-CSharp.dll" Publicize="$(ExposeInternals)" Private="false" />
+        <Reference Include="$(WrathManagedDir)\AstarPathfindingProject.dll" Private="false" />
+        <Reference Include="$(WrathManagedDir)\UnityModManager\UnityModManager.dll" Publicize="$(ExposeInternals)" Private="false" />
+        <Reference Include="$(WrathManagedDir)\Newtonsoft.Json.dll" Private="false" />
+        <Reference Include="$(WrathManagedDir)\UniRx.dll" Private="false" />
+        <Reference Include="$(WrathManagedDir)\UnityModManager\0Harmony.dll" Private="false" />
+    </ItemGroup>
+</Project>

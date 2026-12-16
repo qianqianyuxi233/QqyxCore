@@ -1,0 +1,10 @@
+{
+  "Id": "QqyxCore.Example",
+  "DisplayName": "芊芊羽兮核心 · 护盾术接入示例",
+  "Version": "1.0.0.0",
+  "ManagerVersion": "0.32.4",
+  "Requirements": [ "QqyxCore" ],
+  "AssemblyName": "QqyxCore.Example.dll",
+  "EntryMethod": "Example.Entry.Load",
+  "Author": "qqyx"
+}
