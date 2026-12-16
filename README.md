@@ -44,7 +44,7 @@ var reaction = ReactionApi.Register("ef768022b0785eb43a18969903c537c4", rules);
 
 ## 构建与安装
 
-在 Windows 上准备好游戏、Unity Mod Manager、.NET Framework 4.8.1 和支持 `.slnx` 的 .NET SDK。本项目使用 .NET SDK 9.0.318 验证。仓库不附带游戏程序集。
+在 Windows 上准备好游戏、Unity Mod Manager、.NET Framework 4.8.1 和支持 `.slnx` 的 .NET SDK。仓库不附带游戏程序集。
 
 在仓库根目录打开 PowerShell，将路径替换为包含 `Wrath_Data` 的游戏根目录。
 
@@ -60,8 +60,6 @@ var reaction = ReactionApi.Register("ef768022b0785eb43a18969903c537c4", rules);
 ## 与 3R 联用
 
 Core 可以独立于 [qqyx 的 3R 扩展](https://github.com/qianqianyuxi233/Qqyx3RExpansion) 和 TabletopTweaks-Core 使用。联用时请保留 3R 自己的前置。Core 接管悬浮面板和反应窗口，3R 提供灵能、灵皮及原有法术内容。新增页面直接向 Core 注册即可。
-
-**当前验证范围**　v1.0.0.0 已通过独立构建和离线检查，并针对 3R v1.1.2.1 验证了两种补丁加载顺序。游戏内的界面、战斗结算和存读档仍待实测。详见[测试步骤](接入指南.md#构建和验收)。
 
 ## 使用与贡献
 
